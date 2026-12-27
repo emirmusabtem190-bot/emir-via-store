@@ -20,26 +20,6 @@ jobs:
           cp admin/build/outputs/apk/release/admin-release.apk EmirViaYonetici.apk
           gh release view kurulum-1 >/dev/null 2>&1 || gh release create "kurulum-${{ github.run_number }}" EmirViaStore.apk EmirViaYonetici.apk --title "Kurulum dosyalari" --notes "Emir Via Store"
           gh release upload kurulum-1 EmirViaStore.apk --clobber
-          P=com.emirvia.eslemnine
-          cp eslem/build/outputs/apk/release/eslem-release.apk app-3.apk
-          cp eslem/src/main/res/drawable-nodpi/ikon.png icon-3.png
-          M='{"pkg":"com.emirvia.eslemnine","name":"Eslem Nine","desc":"Zeytin Tepesi oyunu","versionName":"1.2","versionCode":3,"apk":"app-3.apk","icon":"icon-3.png"}'
-          gh release view $P >/dev/null 2>&1 || gh release create $P app-3.apk icon-3.png --title "Eslem Nine" --notes "$M"
-          P=com.emirvia.sinifsavasi
-          cp sinif/build/outputs/apk/release/sinif-release.apk app-19.apk
-          cp sinif/src/main/res/drawable-nodpi/ikon.png icon-19.png
-          M='{"pkg":"com.emirvia.sinifsavasi","name":"Sınıf Savaşı","desc":"7H oyunu","versionName":"12.1","versionCode":19,"apk":"app-19.apk","icon":"icon-19.png"}'
-          if gh release view $P >/dev/null 2>&1; then
-            gh release upload $P app-19.apk icon-19.png --clobber
-            gh release edit $P --notes "$M"
-            for f in app-16.apk icon-16.png app-17.apk icon-17.png app-18.apk icon-18.png; do gh release delete-asset $P $f -y || true; done
-          else
-            gh release create $P app-19.apk icon-19.png --title "Sinif Savasi" --notes "$M"
-          fi
-          P=com.emirvia.esek
-          cp esek/build/outputs/apk/release/esek-release.apk app-3.apk
-          cp esek/src/main/res/drawable-nodpi/ikon.png icon-3.png
-          M='{"pkg":"com.emirvia.esek","name":"Eşek ve Prenses","desc":"Hikâyeli macera oyunu","versionName":"1.2","versionCode":3,"apk":"app-3.apk","icon":"icon-3.png"}'
-          gh release view $P >/dev/null 2>&1 || gh release create $P app-3.apk icon-3.png --title "Esek ve Prenses" --notes "$M"
+          bash yayinla.sh
         env:
           GH_TOKEN: ${{ github.token }}
