@@ -36,5 +36,10 @@ jobs:
           else
             gh release create $P app-19.apk icon-19.png --title "Sinif Savasi" --notes "$M"
           fi
+          P=com.emirvia.esek
+          cp esek/build/outputs/apk/release/esek-release.apk app-3.apk
+          cp esek/src/main/res/drawable-nodpi/ikon.png icon-3.png
+          M='{"pkg":"com.emirvia.esek","name":"Eşek ve Prenses","desc":"Hikâyeli macera oyunu","versionName":"1.2","versionCode":3,"apk":"app-3.apk","icon":"icon-3.png"}'
+          gh release view $P >/dev/null 2>&1 || gh release create $P app-3.apk icon-3.png --title "Esek ve Prenses" --notes "$M"
         env:
           GH_TOKEN: ${{ github.token }}
