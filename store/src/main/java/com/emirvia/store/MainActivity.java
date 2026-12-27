@@ -18,7 +18,7 @@ import java.util.*;
 import org.json.*;
 
 public class MainActivity extends Activity {
-  static class Item { String pkg, name, desc, version, apk, icon; long code; }
+  static class Item { String pkg, name, desc, version, apk, icon, cover; long code; }
   private final List<Item> items = new ArrayList<>();
   private final Map<String, Bitmap> icons = new HashMap<>();
   private LinearLayout list;
@@ -86,6 +86,7 @@ public class MainActivity extends Activity {
               String n = a.getString("name");
               if (n.equals(m.getString("apk"))) it.apk = a.getString("browser_download_url");
               if (n.equals(m.optString("icon"))) it.icon = a.getString("browser_download_url");
+              if (n.equals(m.optString("cover"))) it.cover = a.getString("browser_download_url");
             }
             if (it.apk != null) found.add(it);
           } catch (JSONException notAnApp) { }
@@ -96,6 +97,12 @@ public class MainActivity extends Activity {
           draw();
         });
         for (Item it : found) {
+          if (it.cover != null) {
+            try (InputStream in = Api.open("GET", it.cover, null).getInputStream()) {
+              Bitmap bm = BitmapFactory.decodeStream(in);
+              runOnUiThread(() -> { icons.put("kapak:" + it.pkg, bm); draw(); });
+            } catch (IOException ignored) { }
+          }
           if (it.icon == null) continue;
           try (InputStream in = Api.open("GET", it.icon, null).getInputStream()) {
             Bitmap bm = BitmapFactory.decodeStream(in);
@@ -149,7 +156,21 @@ public class MainActivity extends Activity {
       if (have >= it.code) b.setBackground(Ui.round(this, Color.rgb(26, 115, 232), 24));
       else if (have >= 0) b.setBackground(Ui.round(this, Color.rgb(230, 126, 0), 24));
       row.addView(b);
-      Ui.add(list, row);
+      Bitmap cover = icons.get("kapak:" + it.pkg);
+      if (cover == null) Ui.add(list, row);
+      else {
+        LinearLayout card = Ui.column(this);
+        card.setBackground(Ui.round(this, Color.WHITE, 20));
+        card.setClipToOutline(true);
+        card.setElevation(Ui.dp(this, 2));
+        ImageView picture = new ImageView(this);
+        picture.setImageBitmap(cover);
+        picture.setAdjustViewBounds(true);
+        card.addView(picture, new LinearLayout.LayoutParams(-1, -2));
+        row.setElevation(0);
+        card.addView(row);
+        Ui.add(list, card);
+      }
     }
   }
 

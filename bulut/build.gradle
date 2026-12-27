@@ -1,0 +1,9 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'com.emirvia.bulutyarisi'
+  compileSdk 34
+  defaultConfig { applicationId 'com.emirvia.bulutyarisi'; minSdk 26; targetSdk 34; versionCode 1; versionName '1.0' }
+  signingConfigs { emir { storeFile rootProject.file('anahtar.jks'); storePassword 'emirvia123'; keyAlias 'emirvia'; keyPassword 'emirvia123' } }
+  buildTypes { release { signingConfig signingConfigs.emir } }
+  lint { checkReleaseBuilds false }
+}
