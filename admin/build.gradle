@@ -1,0 +1,19 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'com.emirvia.admin'
+  compileSdk 34
+  defaultConfig {
+    applicationId 'com.emirvia.admin'
+    minSdk 26
+    targetSdk 34
+    versionCode 1
+    versionName '1.0'
+    buildConfigField 'String', 'REPO', "\"${System.getenv('GITHUB_REPOSITORY') ?: 'kullanici/depo'}\""
+  }
+  buildFeatures { buildConfig true }
+  signingConfigs { emir { storeFile rootProject.file('anahtar.jks'); storePassword 'emirvia123'; keyAlias 'emirvia'; keyPassword 'emirvia123' } }
+  buildTypes { release { signingConfig signingConfigs.emir } }
+  sourceSets { main { java.srcDirs += rootProject.file('common') } }
+  lint { checkReleaseBuilds false }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
