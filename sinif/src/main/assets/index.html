@@ -128,14 +128,14 @@ button{border-radius:14px;box-shadow:0 4px #0006}button:active{transform:transla
 <script src="peerjs.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const NAMES=['SÜLÜMAN','EROL','ZEYNO','ABDÜLHALİM','EYMEN','EFKAN','DERVİŞ','ADEM','REŞİT','ZAHİD','OSMAN','EMİR','YUSUF','ZÜLKÜF','MUSAP','RIZA','ESLEM','MİRAÇ','EMİR','ALİ','FURKAN','TALHA','HOCA','HASSÜS'];
+const NAMES=['SÜLÜMAN','','ZEYNO','ABDÜLHALİM','EYMEN','EFKAN','DERVİŞ','ADEM','REŞİT','ZAHİD','OSMAN','EMİR','YUSUF','ZÜLKÜF','MUSAP','RIZA','ESLEM','MİRAÇ','EMİR','ALİ','FURKAN','TALHA','HOCA','HASSÜS'];
 // eşya: ad, en, boy, uzunluk, renk
 const ITEMS=[['Kağıt uçak',.5,.05,.5,0xffffff],['Silgi',.3,.2,.45,0xff7aa2],['Tebeşir',.12,.12,.5,0xfafafa],['Kitap',.45,.15,.55,0xc0392b],['Cetvel',.12,.05,.9,0xf1c40f],
 ['Kurşun kalem',.1,.1,.7,0xe67e22],['Buruşuk kağıt',.3,.3,.3,0xdddddd],['Defter',.4,.08,.5,0x2980b9],['Kalemlik',.25,.25,.55,0x8e44ad],['Sırt çantası',.55,.6,.4,0x27ae60],
 ['Sözlük',.45,.25,.55,0x1a5276],['Gönye',.5,.05,.4,0x1abc9c],['Hesap makinesi',.3,.1,.45,0x333333],['Suluk',.25,.25,.5,0x3498db]];
 ITEMS.push(['Futbol topu'],['Simit'],['Kiraz'],['Ayna'],['Kartopu'],['Futbol topu'],['Kurşun kalem'],['Sırt çantası'],['Terlik'],['Yarış arabası']);
 const COL=[0x2e86de,0x10ac84,0xee5396,0xff9f43,0x8854d0,0x00b8d4,0x795548,0x576574,0xc0392b,0xf1c40f,0xffffff,0xecf0f1,0xdfe6e9,0xd6eaf8,0x00897b,0xef6c00,0xd81b60,0x263238,0x43a047,0xc08a55,0x9b1c2e,0x37474f,0x2e7d6b,0x33502a];
-const ORDER=[0,10,1,2,11,3,4,12,5,6,13,7,8,9],need=c=>c===23?9:c===19?3:c===20?5:c===21?7:c>13||c===12?0:Math.max(0,ORDER.indexOf(c)-1)*2;
+const ORDER=[0,10,2,11,3,4,12,5,6,13,7,8,9],need=c=>c===23?9:c===19?3:c===20?5:c===21?7:c>13||c===12?0:Math.max(0,[0,10,1,2,11,3,4,12,5,6,13,7,8,9].indexOf(c)-1)*2;
 let save={lvl:0,h:0};
 try{save=JSON.parse(localStorage.getItem('yol'))||{lvl:((+localStorage.getItem('lvl')||1)-1)*2,h:0}}catch(e){}
 save.own=save.own||{};save.wear=save.wear||{};
@@ -326,7 +326,7 @@ function avatar(c,k=0){
 function init(q){q.max=q.hp=ST[q.c][0]+G.level*(q.team?6:4)}
 function newGame(level,boss){
  const p=[];
- for(let i=0;i<9;i++){const u=i>4,c=u?i+5:(level+i)%10,max=u?110+level*8:100+c*8;
+ for(let i=0;i<9;i++){const u=i>4,c=u?i+5:[0,2,3,4,5,6,7,8,9][(level+i)%9],max=u?110+level*8:100+c*8;
   p.push({x:u?(i-6.5)*4:(i-2)*3.5,z:u?-10:10,r:u?0:Math.PI,team:+u,c,hp:max,max,cd:1+Math.random(),owner:null,ko:0,k:0,n:''})}
  for(const q of p)q.max=q.hp=ST[q.c][0]+level*(q.team?6:4);
  if(boss){p.length=5;const L=(boss===5?ZL[(save.zor||0)%8]:[[16],[18],[16,18],[22]][boss-1]),hp=(900+level*90)*(L.length>1?.65:1)*(boss===5?1.4+(save.zor||0)*.15:1)|0;L.forEach((c,n)=>p.push({x:L.length>1?n*8-4:0,z:-9,r:0,team:1,c,hp,max:hp,cd:2+n,cd2:5+n*3,cd3:3,owner:null,ko:0,k:0,n:''}))}
@@ -546,7 +546,7 @@ function menu(){
  const me_=team?uc:sel;
  $('hero').src=portrait(me_);$('hn').textContent=NAMES[me_]+' • '+ITEMS[me_][0];
  $('team').textContent='⚔️ 5v4 • '+(team?'USLULAR':'ŞIMARIKLAR')+' (değiştir)';$('chars').innerHTML='';
- [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,17,19,20,21,23].forEach(i=>{
+ [0,2,3,4,5,6,7,8,9,10,11,12,13,14,15,17,19,20,21,23].forEach(i=>{
   const b=document.createElement('button'),lock=save.lvl<need(i);b.style.setProperty('--c','#'+COL[i].toString(16).padStart(6,'0'));
   b.innerHTML='<img src="'+portrait(i)+'"><span>'+NAMES[i]+'<br><small>'+(lock?'🔒 Seviye '+need(i):'❤'+ST[i][0]+' ⚔'+ST[i][2]+' ★'+SUP[ST[i][4]])+'</small></span>';
   b.disabled=lock;if(i===me_)b.className='sel';

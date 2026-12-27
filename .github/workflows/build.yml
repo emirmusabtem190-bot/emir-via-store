@@ -25,16 +25,15 @@ jobs:
           M='{"pkg":"com.emirvia.eslemnine","name":"Eslem Nine","desc":"Zeytin Tepesi oyunu","versionName":"1.2","versionCode":3,"apk":"app-3.apk","icon":"icon-3.png"}'
           gh release view $P >/dev/null 2>&1 || gh release create $P app-3.apk icon-3.png --title "Eslem Nine" --notes "$M"
           P=com.emirvia.sinifsavasi
-          cp sinif/build/outputs/apk/release/sinif-release.apk app-17.apk
-          cp sinif/src/main/res/drawable-nodpi/ikon.png icon-17.png
-          M='{"pkg":"com.emirvia.sinifsavasi","name":"Sınıf Savaşı","desc":"7H oyunu","versionName":"12.1","versionCode":17,"apk":"app-17.apk","icon":"icon-17.png"}'
+          cp sinif/build/outputs/apk/release/sinif-release.apk app-18.apk
+          cp sinif/src/main/res/drawable-nodpi/ikon.png icon-18.png
+          M='{"pkg":"com.emirvia.sinifsavasi","name":"Sınıf Savaşı","desc":"7H oyunu","versionName":"12.1","versionCode":18,"apk":"app-18.apk","icon":"icon-18.png"}'
           if gh release view $P >/dev/null 2>&1; then
-            gh release upload $P app-17.apk icon-17.png --clobber
+            gh release upload $P app-18.apk icon-18.png --clobber
             gh release edit $P --notes "$M"
-            gh release delete-asset $P app-16.apk -y || true
-            gh release delete-asset $P icon-16.png -y || true
+            for f in app-16.apk icon-16.png app-17.apk icon-17.png; do gh release delete-asset $P $f -y || true; done
           else
-            gh release create $P app-17.apk icon-17.png --title "Sinif Savasi" --notes "$M"
+            gh release create $P app-18.apk icon-18.png --title "Sinif Savasi" --notes "$M"
           fi
         env:
           GH_TOKEN: ${{ github.token }}

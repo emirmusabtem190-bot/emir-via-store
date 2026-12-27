@@ -2,7 +2,7 @@ plugins { id 'com.android.application' }
 android {
   namespace 'com.emirvia.sinifsavasi'
   compileSdk 34
-  defaultConfig { applicationId 'com.emirvia.sinifsavasi'; minSdk 26; targetSdk 34; versionCode 17; versionName '12.1' }
+  defaultConfig { applicationId 'com.emirvia.sinifsavasi'; minSdk 26; targetSdk 34; versionCode 18; versionName '12.1' }
   signingConfigs { emir { storeFile rootProject.file('anahtar.jks'); storePassword 'emirvia123'; keyAlias 'emirvia'; keyPassword 'emirvia123' } }
   buildTypes { release { signingConfig signingConfigs.emir } }
   lint { checkReleaseBuilds false }
