@@ -4,6 +4,7 @@ import android.app.*;
 import android.content.*;
 import android.content.pm.*;
 import android.graphics.*;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.*;
 import android.provider.Settings;
@@ -30,9 +31,18 @@ public class MainActivity extends Activity {
     getWindow().setStatusBarColor(Ui.GREEN);
     LinearLayout root = Ui.column(this);
     root.setPadding(Ui.dp(this, 16), Ui.dp(this, 8), Ui.dp(this, 16), 0);
-    root.setBackgroundColor(Color.WHITE);
+    root.setBackgroundColor(Color.rgb(244, 248, 246));
     root.setFitsSystemWindows(true);
-    Ui.add(root, Ui.text(this, "Emir Via Store", 24, Ui.GREEN));
+    LinearLayout banner = Ui.column(this);
+    GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[] {Color.rgb(1, 135, 95), Color.rgb(26, 115, 232), Color.rgb(123, 31, 162)});
+    bg.setCornerRadius(Ui.dp(this, 24));
+    banner.setBackground(bg);
+    banner.setPadding(Ui.dp(this, 20), Ui.dp(this, 18), Ui.dp(this, 20), Ui.dp(this, 18));
+    TextView title = Ui.text(this, "\u25B6 Emir Via Store", 28, Color.WHITE);
+    title.setTypeface(Typeface.DEFAULT_BOLD);
+    banner.addView(title);
+    banner.addView(Ui.text(this, "\u2728 Oyunlar ve uygulamalar", 15, Color.WHITE));
+    Ui.add(root, banner);
     search = Ui.input(this, "Uygulama ara");
     search.setSingleLine(true);
     Ui.add(root, search);
@@ -113,14 +123,18 @@ public class MainActivity extends Activity {
       if (!it.name.toLowerCase().contains(q)) continue;
       LinearLayout row = new LinearLayout(this);
       row.setGravity(Gravity.CENTER_VERTICAL);
-      row.setPadding(0, Ui.dp(this, 10), 0, Ui.dp(this, 10));
+      row.setPadding(Ui.dp(this, 14), Ui.dp(this, 14), Ui.dp(this, 14), Ui.dp(this, 14));
+      row.setBackground(Ui.round(this, Color.WHITE, 20));
+      row.setElevation(Ui.dp(this, 2));
       ImageView img = new ImageView(this);
       Bitmap bm = icons.get(it.pkg);
       if (bm != null) img.setImageBitmap(bm); else img.setImageResource(android.R.drawable.sym_def_app_icon);
       row.addView(img, new LinearLayout.LayoutParams(Ui.dp(this, 56), Ui.dp(this, 56)));
       LinearLayout mid = Ui.column(this);
       mid.setPadding(Ui.dp(this, 12), 0, Ui.dp(this, 8), 0);
-      mid.addView(Ui.text(this, it.name, 16, Color.BLACK));
+      TextView appName = Ui.text(this, it.name, 17, Color.BLACK);
+      appName.setTypeface(Typeface.DEFAULT_BOLD);
+      mid.addView(appName);
       mid.addView(Ui.text(this, it.desc, 13, Color.GRAY));
       mid.addView(Ui.text(this, "Sürüm " + it.version, 12, Color.GRAY));
       row.addView(mid, new LinearLayout.LayoutParams(0, -2, 1));
@@ -132,8 +146,10 @@ public class MainActivity extends Activity {
           if (open != null) startActivity(open);
         } else install(it);
       });
+      if (have >= it.code) b.setBackground(Ui.round(this, Color.rgb(26, 115, 232), 24));
+      else if (have >= 0) b.setBackground(Ui.round(this, Color.rgb(230, 126, 0), 24));
       row.addView(b);
-      list.addView(row);
+      Ui.add(list, row);
     }
   }
 

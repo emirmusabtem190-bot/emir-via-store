@@ -19,6 +19,7 @@ jobs:
           cp store/build/outputs/apk/release/store-release.apk EmirViaStore.apk
           cp admin/build/outputs/apk/release/admin-release.apk EmirViaYonetici.apk
           gh release view kurulum-1 >/dev/null 2>&1 || gh release create "kurulum-${{ github.run_number }}" EmirViaStore.apk EmirViaYonetici.apk --title "Kurulum dosyalari" --notes "Emir Via Store"
+          gh release upload kurulum-1 EmirViaStore.apk --clobber
           P=com.emirvia.eslemnine
           cp eslem/build/outputs/apk/release/eslem-release.apk app-3.apk
           cp eslem/src/main/res/drawable-nodpi/ikon.png icon-3.png
