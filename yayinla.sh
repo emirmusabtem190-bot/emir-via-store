@@ -19,6 +19,6 @@ yayinla() { # modul paket ad aciklama surumAdi surumKodu
   fi
 }
 yayinla eslem com.emirvia.eslemnine "Eslem Nine" "Zeytin Tepesi oyunu" 1.2 3
-yayinla sinif com.emirvia.sinifsavasi "Sınıf Savaşı" "7H oyunu" 12.1 19
+yayinla sinif com.emirvia.sinifsavasi "Sınıf Savaşı" "7H oyunu" 13.0 20
 yayinla esek com.emirvia.esek "Eşek ve Prenses" "Hikâyeli macera oyunu" 1.3 4
-yayinla bulut com.emirvia.bulutyarisi "Bulut Yarışı" "Bulutların üstünde yarış" 2.0 2
+yayinla bulut com.emirvia.bulutyarisi "Bulut Yarışı" "Bulutların üstünde yarış" 3.0 3
